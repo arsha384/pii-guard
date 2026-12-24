@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PII Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Today’s AI usage</h1>
+  <ul>
+    <li data-id="chatgpt"><span>ChatGPT</span><output>0m</output><i></i></li>
+    <li data-id="claude"><span>Claude</span><output>0m</output><i></i></li>
+    <li data-id="gemini"><span>Gemini</span><output>0m</output><i></i></li>
+  </ul>
+  <p class="total"><span>Total</span><output id="total">0m</output></p>
+  <p class="note">Prompts are checked on this device and never stored.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

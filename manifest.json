@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "PII Guard",
+  "version": "1.0.0",
+  "description": "Detects and masks personal information in AI prompts. Everything runs on your device.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "alarms", "idle"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": { "service_worker": "background/service-worker.js" },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "assets/icon16.png", "48": "assets/icon48.png", "128": "assets/icon128.png" }
+  },
+  "icons": { "16": "assets/icon16.png", "48": "assets/icon48.png", "128": "assets/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["pii/patterns.js", "pii/detector.js", "pii/masker.js", "ui/detection-popup.js", "content/adapters/base.js", "content/adapters/chatgpt.js", "content/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["pii/patterns.js", "pii/detector.js", "pii/masker.js", "ui/detection-popup.js", "content/adapters/base.js", "content/adapters/claude.js", "content/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["pii/patterns.js", "pii/detector.js", "pii/masker.js", "ui/detection-popup.js", "content/adapters/base.js", "content/adapters/gemini.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
